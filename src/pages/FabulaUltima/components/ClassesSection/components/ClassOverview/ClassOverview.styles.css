@@ -1,0 +1,93 @@
+.class-overview-container {
+  /* Sized by the panel, which can be narrow in a wide window. */
+  container-type: inline-size;
+
+  ul {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) auto auto;
+    justify-content: start;
+    gap: var(--space-1) var(--space-2);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: contents;
+  }
+
+  .class-overview-name {
+    font-weight: 700;
+    color: var(--text-h);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .class-overview-track {
+    display: flex;
+    gap: var(--space-2xs);
+
+    span {
+      width: 14px;
+      height: 10px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+
+    .class-overview-filled {
+      background: var(--border-strong);
+      border-color: var(--border-strong);
+    }
+  }
+
+  .class-overview-level {
+    color: var(--text-soft);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .class-overview-mastered {
+    .class-overview-filled {
+      background: var(--positive-fill);
+      border-color: var(--positive-fill);
+    }
+
+    .class-overview-level {
+      color: var(--positive);
+      font-weight: 600;
+    }
+  }
+
+  .class-overview-over .class-overview-level {
+    color: var(--danger);
+    font-weight: 600;
+  }
+
+  /* Narrower: a compact track, so the names keep their room. */
+  @container (max-width: 470px) {
+    ul {
+      column-gap: var(--space-1);
+    }
+
+    .class-overview-track {
+      gap: 1px;
+
+      span {
+        width: 5px;
+      }
+    }
+  }
+
+  /* Too narrow for any track: the level is still written out. */
+  @container (max-width: 360px) {
+    ul {
+      grid-template-columns: minmax(0, max-content) auto;
+    }
+
+    .class-overview-track {
+      display: none;
+    }
+  }
+}

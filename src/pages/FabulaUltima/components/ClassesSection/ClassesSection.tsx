@@ -6,7 +6,7 @@ import { CLASSES, findClass } from '../../constants/classes';
 import { useFuCharacter } from '../../hooks/useFuCharacter';
 import { createClass } from '../../utils/createCharacter';
 import { classIssues } from '../../utils/rules';
-import { ClassCard, HeroicSkillsPanel } from './components';
+import { ClassCard, ClassOverview, HeroicSkillsPanel } from './components';
 
 export function ClassesSection() {
   const { character, derived } = useFuCharacter();
@@ -40,6 +40,7 @@ export function ClassesSection() {
           is the total of its Skill Levels, a class reaches at most level 10, and you can never have more than three
           non-mastered classes (p. 227). Free benefits count toward HP, MP, IP and martial equipment automatically.
         </p>
+        <ClassOverview classes={classes} />
         {derived.tooManyClasses && <p className="fu-warning">You have more than three non-mastered classes.</p>}
         <button type="button" className="fu-start" onClick={() => set('classes', [...classes, createClass()])}>
           + Add class

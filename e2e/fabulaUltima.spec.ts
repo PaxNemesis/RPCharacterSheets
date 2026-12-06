@@ -201,3 +201,25 @@ test('your own status effects leave the dice alone, show in the drawer and end w
   await page.reload();
   await expect(panel.getByRole('checkbox', { name: 'Burning' })).toBeVisible();
 });
+
+test('the Classes panel lists each class with its level, and marks mastered ones', async ({ page }) => {
+  const classes = [
+    {
+      name: 'Darkblade',
+      skills: [
+        { name: 'Agony', level: 3, notes: '' },
+        { name: 'Dark Blade', level: 7, notes: '' },
+      ],
+    },
+    { name: 'Spiritist', skills: [{ name: 'Ritual Spiritism', level: 4, notes: '' }] },
+  ];
+  await openWith(page, { identity: { name: 'Test' }, classes }, 'classes');
+  const overview = page.getByRole('list', { name: 'Class levels' });
+  await expect(overview.getByRole('listitem')).toHaveText([/Darkblade.*10 \/ 10 · Mastered/, /Spiritist.*4 \/ 10/]);
+  // On a narrow screen the level tracks go, rather than the names being cut short.
+  const cut = await overview.evaluate((list) =>
+    [...list.querySelectorAll('li > span:first-child')].some((name) => name.scrollWidth > name.clientWidth),
+  );
+  expect(cut).toBe(false);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

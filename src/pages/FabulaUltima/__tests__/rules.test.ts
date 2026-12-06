@@ -49,7 +49,12 @@ describe('rules', () => {
 
   it('adds Extra HP and MP from Heroic Skills, doubled from level 40, and Extra IP as it is', () => {
     const sheet = character({
-      heroicSkills: ['Extra HP', 'Extra MP', 'Extra IP'].map((name) => ({ name, source: ':other', notes: '' })),
+      heroicSkills: ['Extra HP', 'Extra MP', 'Extra IP'].map((name) => ({
+        name,
+        source: ':other',
+        page: '',
+        notes: '',
+      })),
     });
     expect(heroicBonus(sheet, 10)).toEqual({ hp: 10, mp: 10, ip: 4 });
     expect(heroicBonus(sheet, 40)).toEqual({ hp: 20, mp: 20, ip: 4 });

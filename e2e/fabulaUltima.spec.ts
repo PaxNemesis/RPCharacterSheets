@@ -143,3 +143,15 @@ test('text boxes grow with their text, shrink back, and scroll past their larges
   await notes.fill('');
   expect(await height()).toBe(empty);
 });
+
+test('picking a Heroic Skill fills in its page, with its notes on a line of their own', async ({ page }) => {
+  await openWith(page, monk, 'classes');
+  await page.getByRole('button', { name: 'Add Heroic Skill' }).click();
+  await page.getByRole('combobox', { name: 'Heroic Skill, Heroic Skill 1' }).fill('Extra H');
+  await page.getByRole('listbox').getByRole('option', { name: 'Extra HP' }).click();
+  await expect(page.getByRole('textbox', { name: 'Page, Heroic Skill 1' })).toHaveValue('p. 235');
+
+  const name = await page.getByRole('combobox', { name: 'Heroic Skill, Heroic Skill 1' }).boundingBox();
+  const notes = await page.getByRole('textbox', { name: 'Notes, Heroic Skill 1' }).boundingBox();
+  expect(notes && name && notes.y).toBeGreaterThan((name?.y ?? 0) + (name?.height ?? 0) - 1);
+});

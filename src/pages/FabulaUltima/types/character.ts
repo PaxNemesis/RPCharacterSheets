@@ -110,7 +110,7 @@ export type FuSpell = {
 export type FuEntry = { name: string; notes: string };
 
 /** `source` is the name of the mastered class that granted it, or ':other' for anything else. */
-export type FuHeroicSkill = { name: string; source: string; notes: string };
+export type FuHeroicSkill = { name: string; source: string; page: string; notes: string };
 export type FuBackpackItem = { name: string; quantity: Num; notes: string };
 
 export type Taste = 'bitter' | 'salty' | 'sour' | 'sweet' | 'umami';

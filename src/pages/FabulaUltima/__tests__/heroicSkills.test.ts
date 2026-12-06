@@ -4,7 +4,7 @@ import { heroicIssues, nextSource, OTHER_SOURCE } from '../utils/heroicSkills';
 import { character, classWith } from './character';
 
 const mastered = (name: string) => classWith(name, ['Skill', 10]);
-const heroic = (name: string, source: string): FuHeroicSkill => ({ name, source, notes: '' });
+const heroic = (name: string, source: string): FuHeroicSkill => ({ name, source, page: '', notes: '' });
 
 describe('nextSource', () => {
   it('is the first mastered class without a Heroic Skill', () => {

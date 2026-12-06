@@ -32,22 +32,32 @@ export function HeroicSkillsPanel({ character }: HeroicSkillsPanelProps) {
     { value: OTHER_SOURCE, label: 'Other (not a class)' },
   ];
 
+  const findSkill = (name: string) => available.find((skill) => skill.name.toLowerCase() === name.trim().toLowerCase());
+  // Picking a rulebook Heroic Skill fills in its page; the player's own notes are kept.
+  const pick = (value: string, row: Record<string, unknown>) => {
+    const skill = findSkill(value);
+    return skill ? { ...row, name: skill.name, page: bookRef(skill.book, skill.page) } : row;
+  };
+
   const columns: RepeatTableColumn[] = [
     {
       key: 'name',
       label: 'Heroic Skill',
-      width: 'minmax(160px, 1fr)',
+      width: 'minmax(160px, 2fr)',
       suggestions: alphabetical([...new Set(available.map((skill) => skill.name))]),
+      onPick: pick,
     },
     { key: 'source', label: 'From', width: 'minmax(150px, 1fr)', type: 'select', options: sourceOptions },
-    { key: 'notes', label: 'Notes', width: 'minmax(220px, 3fr)', rows: 2 },
+    { key: 'page', label: 'Page', width: '96px' },
+    { key: 'notes', label: 'Notes', rows: 2, wide: true },
   ];
-  const createHeroicSkill = (): FuHeroicSkill => ({ name: '', source: nextSource(character), notes: '' });
+  const createHeroicSkill = (): FuHeroicSkill => ({ name: '', source: nextSource(character), page: '', notes: '' });
 
   const mastered = character.classes.filter((entry) => classLevel(entry) >= 10).length;
   const issues = heroicIssues(character);
-  const references = character.heroicSkills.flatMap(({ name }) => {
-    const data = available.find((skill) => skill.name.toLowerCase() === name.trim().toLowerCase());
+  // Rows saved before the Page column, or typed rather than picked, still get their page here.
+  const references = character.heroicSkills.flatMap(({ name, page }) => {
+    const data = !page.trim() && findSkill(name);
     return data ? [`${data.name} ${bookRef(data.book, data.page)}`] : [];
   });
 

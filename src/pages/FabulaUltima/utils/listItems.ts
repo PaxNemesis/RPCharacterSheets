@@ -6,7 +6,7 @@ export const LIST_ITEMS: ListItems = {
   bonds: createBond(),
   classes: createClass(),
   'classes.skills': { name: '', level: null, notes: '' },
-  heroicSkills: { name: '', source: '', notes: '' },
+  heroicSkills: { name: '', source: '', page: '', notes: '' },
   backpack: { name: '', quantity: null, notes: '' },
   stored: createItem(),
   spells: { name: '', offensive: '', mp: '', targets: '', duration: '', page: '', notes: '' },

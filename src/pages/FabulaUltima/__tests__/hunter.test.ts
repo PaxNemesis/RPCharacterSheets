@@ -6,7 +6,7 @@ import { character, classWith } from './character';
 const hunter = (setTrap: number, heroic: string[] = []) =>
   character({
     classes: [classWith('Hunter', ['Set Trap', setTrap], ['Lock-On', 1])],
-    heroicSkills: heroic.map((name) => ({ name, source: 'Hunter', notes: '' })),
+    heroicSkills: heroic.map((name) => ({ name, source: 'Hunter', page: '', notes: '' })),
   });
 
 describe('hunter', () => {

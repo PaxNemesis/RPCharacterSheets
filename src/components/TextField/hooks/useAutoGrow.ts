@@ -29,10 +29,15 @@ export function useAutoGrow(value: string) {
 }
 
 function fit(element: HTMLTextAreaElement) {
+  // Shrinking the box for a moment scrolls it and the page, so both are put back afterwards.
+  const { scrollTop } = element;
+  const { scrollX, scrollY } = window;
   // Back to the `rows` height first, so the box can shrink when text is removed.
   element.style.height = '';
   const borders = element.offsetHeight - element.clientHeight;
   if (element.scrollHeight > element.clientHeight) {
     element.style.height = `${element.scrollHeight + borders}px`;
   }
+  element.scrollTop = scrollTop;
+  if (window.scrollX !== scrollX || window.scrollY !== scrollY) window.scrollTo(scrollX, scrollY);
 }

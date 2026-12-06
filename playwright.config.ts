@@ -16,6 +16,8 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'phone', use: { ...devices['Pixel 7'] } },
+    // Only tests of something that went wrong in Firefox alone.
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, grep: /@firefox/ },
   ],
   // Starts the dev server, or uses the one already running on the port.
   webServer: {

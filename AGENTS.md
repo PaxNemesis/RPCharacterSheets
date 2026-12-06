@@ -10,7 +10,7 @@ Multi-system tabletop RPG character sheets. React 19 + TypeScript single-page ap
 - `pnpm lint` — lint with oxlint
 - `pnpm format` — format every file with Prettier (`pnpm format:check` only reports files that need it)
 - `pnpm test` — run the unit tests once with Vitest (`pnpm test:watch` to rerun on changes)
-- `pnpm test:e2e` — run the browser tests with Playwright, on desktop and phone sizes. It uses the dev server on port 5173, starting one if none is running. Install the browser once with `pnpm exec playwright install chromium`.
+- `pnpm test:e2e` — run the browser tests with Playwright, on desktop and phone sizes. It uses the dev server on port 5173, starting one if none is running. Install the browsers once with `pnpm exec playwright install chromium firefox`; Firefox only runs tests tagged `@firefox`, for bugs that showed up there alone.
 
 Before finishing a change, run `pnpm format`, then `pnpm build`, `pnpm lint` and `pnpm test`, and make sure all three pass. The deploy workflow runs the tests before building.
 

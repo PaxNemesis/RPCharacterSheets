@@ -1,3 +1,4 @@
+/* oxlint-disable max-lines -- One spec file per page (see AGENTS.md); the Fabula Ultima page has many tabs to cover. */
 import { expect, test, type Page } from '@playwright/test';
 
 const storageKey = 'rpcharactersheets:fabula-ultima';
@@ -155,3 +156,27 @@ test('picking a Heroic Skill fills in its page, with its notes on a line of thei
   const notes = await page.getByRole('textbox', { name: 'Notes, Heroic Skill 1' }).boundingBox();
   expect(notes && name && notes.y).toBeGreaterThan((name?.y ?? 0) + (name?.height ?? 0) - 1);
 });
+
+// Firefox scrolled the page when a growing text box shrank for a moment to measure its text.
+test(
+  'pressing Enter in a text box at the bottom of the page keeps the page where it is',
+  { tag: '@firefox' },
+  async ({ page }) => {
+    const notes = `Choose a damage type.\n\n${'A long line of rules text, in your own words. '.repeat(8)}`;
+    await openWith(
+      page,
+      { ...monk, heroicSkills: [{ name: 'Extra HP', source: ':other', page: '', notes }] },
+      'classes',
+    );
+    const box = page.getByRole('textbox', { name: 'Notes, Heroic Skill 1' });
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const { x, y, width } = (await box.boundingBox())!;
+    // The end of the first line.
+    await page.mouse.click(x + width - 8, y + 12);
+    const before = await page.evaluate(() => window.scrollY);
+
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  },
+);

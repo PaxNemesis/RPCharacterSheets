@@ -6,6 +6,7 @@ import { floralistConflict } from './floralist';
 import { hunterConflict } from './hunter';
 import { monkConflict } from './monk';
 import { hasRulebookClass } from './rules';
+import { clearedStatuses } from './statuses';
 
 const CLASS_RULES = [chanterConflict, dancerConflict, floralistConflict, hunterConflict, monkConflict];
 
@@ -48,7 +49,7 @@ const GENERAL: Record<ConflictEvent, ConflictHook> = {
         ...character,
         hp: { ...character.hp, current: derived.maxHp },
         mp: { ...character.mp, current: derived.maxMp },
-        statuses: { slow: false, dazed: false, weak: false, shaken: false, enraged: false, poisoned: false },
+        ...clearedStatuses(character),
       },
       ['rest'],
     ),

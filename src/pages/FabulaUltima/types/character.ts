@@ -210,6 +210,9 @@ export type FuHunter = {
   trapSet: string;
 };
 
+/** A status effect of the player's own, such as one from an adventure: it doesn't change any dice. */
+export type FuCustomStatus = { name: string; active: boolean };
+
 export type FuCharacter = {
   settings: FuSettings;
   identity: FuIdentity;
@@ -218,6 +221,7 @@ export type FuCharacter = {
   /** Base die size per attribute: '6', '8', '10' or '12'. */
   attributes: Record<AttributeKey, string>;
   statuses: Record<StatusKey, boolean>;
+  customStatuses: FuCustomStatus[];
   /** Attributes raised one die size by an effect, up to d12. */
   boosts: Record<AttributeKey, boolean>;
   hp: FuPool;

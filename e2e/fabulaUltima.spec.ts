@@ -180,3 +180,24 @@ test(
     expect(await page.evaluate(() => window.scrollY)).toBe(before);
   },
 );
+
+test('your own status effects leave the dice alone, show in the drawer and end with a rest', async ({ page }) => {
+  await openWith(page, monk, 'character');
+  const panel = page.locator('.attributes-panel-container');
+  await panel.getByRole('textbox', { name: 'New status effect' }).fill('Burning');
+  await panel.getByRole('textbox', { name: 'New status effect' }).press('Enter');
+  await expect(panel.getByRole('checkbox', { name: 'Burning' })).toBeChecked();
+  await expect(panel.getByRole('textbox', { name: 'Dexterity current die' })).toHaveValue('d8');
+
+  await bar(page).getByRole('button', { name: 'Show conflict details' }).click();
+  const toggle = page.getByRole('region', { name: 'Conflict details' }).getByRole('button', { name: 'Burning' });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await toggle.click();
+  await expect(panel.getByRole('checkbox', { name: 'Burning' })).not.toBeChecked();
+  await toggle.click();
+
+  await bar(page).getByRole('button', { name: 'Rest' }).first().click();
+  await expect(panel.getByRole('checkbox', { name: 'Burning' })).not.toBeChecked();
+  await page.reload();
+  await expect(panel.getByRole('checkbox', { name: 'Burning' })).toBeVisible();
+});

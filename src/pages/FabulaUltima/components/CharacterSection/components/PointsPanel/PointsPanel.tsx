@@ -1,6 +1,7 @@
 import { Panel } from '@/components/Panel';
 import { useSheet } from '@/components/SheetProvider';
 import type { FuCharacter, FuDerived } from '../../../../types';
+import { clearedStatuses } from '../../../../utils/statuses';
 import { PoolRow } from './components';
 import './PointsPanel.styles.css';
 
@@ -23,7 +24,7 @@ export function PointsPanel({ character, derived }: PointsPanelProps) {
   const rest = () => {
     set('hp.current', derived.maxHp);
     set('mp.current', derived.maxMp);
-    set('statuses', Object.fromEntries(Object.keys(character.statuses).map((key) => [key, false])));
+    for (const [path, value] of Object.entries(clearedStatuses(character))) set(path, value);
   };
 
   return (

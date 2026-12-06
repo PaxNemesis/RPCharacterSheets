@@ -58,6 +58,19 @@ export function VitalsColumn({ character, derived }: VitalsColumnProps) {
             {label}
           </button>
         ))}
+        {character.customStatuses.map((status, index) =>
+          status.name.trim() ? (
+            <button
+              key={`custom-${status.name}`}
+              type="button"
+              className="vitals-column-status"
+              aria-pressed={status.active}
+              onClick={() => set(`customStatuses.${index}.active`, !status.active)}
+            >
+              {status.name}
+            </button>
+          ) : null,
+        )}
       </div>
     </section>
   );

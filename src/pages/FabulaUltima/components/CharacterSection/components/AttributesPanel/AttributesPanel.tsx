@@ -4,7 +4,7 @@ import { Panel } from '@/components/Panel';
 import { SelectField } from '@/components/SelectField';
 import { ATTRIBUTE_KEYS, ATTRIBUTES, DICE, STARTING_SPREADS, STATUSES } from '../../../../constants/attributes';
 import type { FuDerived } from '../../../../types';
-import { BoostToggle } from './components';
+import { BoostToggle, CustomStatuses } from './components';
 import './AttributesPanel.styles.css';
 
 const DIE_OPTIONS = DICE.map((size) => ({ value: String(size), label: `d${size}` }));
@@ -60,10 +60,11 @@ export function AttributesPanel({ derived }: AttributesPanelProps) {
           </div>
         ))}
       </div>
+      <CustomStatuses />
       <p className="fu-note">
         A boost raises a die one size, up to d12. Each status effect then lowers its attributes by one die size, down to
-        d6; Enraged lowers DEX and INS, Poisoned MIG and WLP (p. 94). Start with {STARTING_SPREADS.join(', or ')} (p.
-        162).
+        d6; Enraged lowers DEX and INS, Poisoned MIG and WLP (p. 94). Your own status effects leave the dice alone.
+        Start with {STARTING_SPREADS.join(', or ')} (p. 162).
       </p>
     </Panel>
   );
